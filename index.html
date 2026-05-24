@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fosferon Nigeria Limited – Light Bringer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C8972A;
+    --gold-light: #F0C256;
+    --gold-pale: #FDE68A;
+    --navy: #0D1B3E;
+    --navy-mid: #162450;
+    --navy-light: #1E3370;
+    --white: #F8F6F0;
+    --cream: #FAF7EE;
+    --text-muted: #8A9BBC;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLL FADE SYSTEM ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(48px);
+    transition: opacity 0.85s cubic-bezier(.22,1,.36,1), transform 0.85s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.from-left  { transform: translateX(-60px); }
+  .reveal.from-right { transform: translateX(60px); }
+  .reveal.scale-in   { transform: scale(0.88); }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal.delay-1 { transition-delay: 0.1s; }
+  .reveal.delay-2 { transition-delay: 0.22s; }
+  .reveal.delay-3 { transition-delay: 0.34s; }
+  .reveal.delay-4 { transition-delay: 0.46s; }
+
+  /* ── CURSOR GLOW ── */
+  #cursor-glow {
+    position: fixed;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,151,42,0.12) 0%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    z-index: 0;
+    transition: opacity 0.4s;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(13,27,62,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(200,151,42,0.15);
+    transition: padding 0.4s;
+  }
+  nav.scrolled { padding: 0.8rem 5%; }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+  }
+  .nav-logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+  .nav-logo-text span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .nav-cta {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    padding: 0.55rem 1.4rem;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 5% 4rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,151,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 80% 80%, rgba(30,51,112,0.6) 0%, transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, #091228 100%);
+  }
+
+  /* Animated particles */
+  .particles { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    animation: float-particle linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float-particle {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* Torch SVG hero icon */
+  .hero-torch {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(420px, 40vw);
+    opacity: 0.12;
+    filter: blur(1px);
+    animation: torch-pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes torch-pulse {
+    0%, 100% { opacity: 0.10; }
+    50%       { opacity: 0.17; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .hero-title .gold { color: var(--gold-light); }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(248,246,240,0.3);
+    color: transparent;
+  }
+
+  .hero-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.95rem, 2vw, 1.2rem);
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.8rem;
+    text-transform: uppercase;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(248,246,240,0.72);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    padding: 0.9rem 2.2rem;
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 32px rgba(200,151,42,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(200,151,42,0.5);
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+
+  .btn-outline {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: transparent;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid rgba(200,151,42,0.4);
+    border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    background: rgba(200,151,42,0.08);
+    transform: translateY(-2px);
+  }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    z-index: 2;
+    animation: bounce 2.5s ease-in-out infinite;
+  }
+  .scroll-hint span {
+    font-size: 0.65rem; letter-spacing: 0.2em; color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .scroll-hint-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── SECTION GENERIC ── */
+  section { position: relative; overflow: hidden; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .section-label::before, .section-label::after {
+    content: '';
+    display: inline-block;
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .section-title .gold { color: var(--gold-light); }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 7rem 5%;
+    background: linear-gradient(180deg, #091228 0%, var(--navy) 100%);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-torch-wrap {
+    position: relative;
+    width: 280px; height: 340px;
+    margin: 0 auto;
+  }
+  .about-torch-glow {
+    position: absolute;
+    top: -30px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,151,42,0.45) 0%, transparent 70%);
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%,100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+    50%      { transform: translateX(-50%) scale(1.2); opacity: 1; }
+  }
+
+  .about-torch-svg {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 30px rgba(200,151,42,0.5));
+  }
+
+  .about-text {}
+  .about-text p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(248,246,240,0.72);
+    margin-bottom: 1.5rem;
+  }
+  .about-text strong { color: var(--gold-light); font-weight: 600; }
+
+  .stat-row {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem;
+  }
+  .stat {
+    border-top: 1px solid rgba(200,151,42,0.3);
+    padding-top: 1rem;
+  }
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 7rem 5%;
+    background: var(--navy-mid);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .service-card {
+    background: rgba(13,27,62,0.7);
+    border: 1px solid rgba(200,151,42,0.12);
+    border-radius: 4px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.5s;
+  }
+  .service-card:hover {
+    border-color: rgba(200,151,42,0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(200,151,42,0.12);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+  }
+  .service-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+  .service-num {
+    position: absolute; top: 1.5rem; right: 1.8rem;
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(200,151,42,0.06);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* ── MINERALS MARQUEE ── */
+  #marquee-section {
+    padding: 3.5rem 0;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);
+    border-top: 1px solid rgba(200,151,42,0.1);
+    border-bottom: 1px solid rgba(200,151,42,0.1);
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 1.2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 3rem;
+    transition: color 0.3s;
+  }
+  .marquee-item:hover { color: var(--gold-light); }
+  .marquee-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── DIRECTORS ── */
+  #directors {
+    padding: 7rem 5%;
+    background: linear-gradient(180deg, var(--navy) 0%, #091228 100%);
+  }
+
+  .directors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 800px; margin: 0 auto;
+  }
+
+  .director-card {
+    background: rgba(30,51,112,0.25);
+    border: 1px solid rgba(200,151,42,0.15);
+    border-radius: 4px;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .director-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(200,151,42,0.15);
+  }
+  .director-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center top, rgba(200,151,42,0.06) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .director-card:hover::after { opacity: 1; }
+
+  .director-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 2px solid rgba(200,151,42,0.4);
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    position: relative; z-index: 1;
+  }
+  .director-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    position: relative; z-index: 1;
+  }
+  .director-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: relative; z-index: 1;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    padding: 7rem 5%;
+    background: var(--navy-mid);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 900px; margin: 0 auto;
+  }
+
+  .why-item {
+    display: flex; gap: 1.2rem;
+    padding: 1.8rem;
+    border: 1px solid rgba(200,151,42,0.08);
+    border-radius: 4px;
+    background: rgba(13,27,62,0.5);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .why-item:hover {
+    border-color: rgba(200,151,42,0.25);
+    background: rgba(13,27,62,0.8);
+  }
+  .why-icon {
+    flex-shrink: 0;
+    width: 42px; height: 42px;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+  .why-item h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .why-item p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 7rem 5%;
+    background: linear-gradient(180deg, #091228 0%, var(--navy) 100%);
+    position: relative;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(200,151,42,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .contact-wrap {
+    max-width: 880px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    position: relative; z-index: 1;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+  .contact-info p {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: rgba(248,246,240,0.65);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .contact-detail svg {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    color: var(--gold);
+    margin-top: 1px;
+  }
+  .contact-detail-text {}
+  .contact-detail-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.15rem;
+  }
+  .contact-detail-value {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--white);
+  }
+  .contact-detail-value a {
+    color: inherit; text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-detail-value a:hover { color: var(--gold-light); }
+
+  /* contact form */
+  .contact-form {}
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(30,51,112,0.3);
+    border: 1px solid rgba(200,151,42,0.18);
+    border-radius: 3px;
+    padding: 0.8rem 1rem;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    resize: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(138,155,188,0.5); }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: rgba(200,151,42,0.5);
+    background: rgba(30,51,112,0.5);
+  }
+  .form-group textarea { height: 110px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060e1e;
+    border-top: 1px solid rgba(200,151,42,0.12);
+    padding: 2.5rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-left {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+  .footer-left span { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-torch-wrap { display: none; }
+    .directors-grid { grid-template-columns: 1fr; max-width: 420px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero-title { font-size: 2.4rem; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor-glow"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ng1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#C8972A"/>
+          <stop offset="100%" stop-color="#F0C256"/>
+        </linearGradient>
+      </defs>
+      <!-- flame -->
+      <ellipse cx="30" cy="14" rx="8" ry="12" fill="url(#ng1)" opacity="0.9"/>
+      <ellipse cx="30" cy="16" rx="4" ry="7" fill="#FDE68A"/>
+      <!-- rays -->
+      <line x1="30" y1="2" x2="30" y2="0" stroke="#C8972A" stroke-width="2" stroke-linecap="round"/>
+      <line x1="42" y1="5" x2="44" y2="3" stroke="#C8972A" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="5" x2="16" y2="3" stroke="#C8972A" stroke-width="2" stroke-linecap="round"/>
+      <line x1="50" y1="14" x2="52" y2="12" stroke="#C8972A" stroke-width="2" stroke-linecap="round"/>
+      <line x1="10" y1="14" x2="8" y2="12" stroke="#C8972A" stroke-width="2" stroke-linecap="round"/>
+      <!-- body -->
+      <path d="M24 26 L36 26 L33 60 L27 60 Z" fill="#0D1B3E" stroke="#162450" stroke-width="1"/>
+      <!-- F letterform -->
+      <path d="M26 32 L34 32 M26 32 L26 44 M26 38 L32 38" stroke="#C8972A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <div class="nav-logo-text">FOSFERON<br/><span>NIGERIA LIMITED</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#directors">Leadership</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get In Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- big background torch -->
+  <svg class="hero-torch" viewBox="0 0 260 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="hfg" cx="50%" cy="30%" r="50%">
+        <stop offset="0%" stop-color="#FDE68A"/>
+        <stop offset="60%" stop-color="#C8972A"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="130" cy="80" rx="70" ry="80" fill="url(#hfg)" opacity="0.8"/>
+    <!-- rays -->
+    <line x1="130" y1="5" x2="130" y2="0" stroke="#C8972A" stroke-width="6" stroke-linecap="round"/>
+    <line x1="180" y1="20" x2="195" y2="10" stroke="#C8972A" stroke-width="4" stroke-linecap="round"/>
+    <line x1="80" y1="20" x2="65" y2="10" stroke="#C8972A" stroke-width="4" stroke-linecap="round"/>
+    <line x1="215" y1="55" x2="230" y2="45" stroke="#C8972A" stroke-width="3" stroke-linecap="round"/>
+    <line x1="45" y1="55" x2="30" y2="45" stroke="#C8972A" stroke-width="3" stroke-linecap="round"/>
+    <line x1="230" y1="100" x2="248" y2="95" stroke="#C8972A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="30" y1="100" x2="12" y2="95" stroke="#C8972A" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- torch body -->
+    <path d="M95 140 L165 140 L148 340 L112 340 Z" fill="#0D1B3E"/>
+    <!-- F -->
+    <path d="M110 175 L150 175 M110 175 L110 220 M110 198 L142 198" stroke="#C8972A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">Port Harcourt, Nigeria</div>
+    <h1 class="hero-title reveal delay-1">
+      THE<br/><span class="gold">LIGHT</span><br/><span class="outline">BRINGER</span>
+    </h1>
+    <p class="hero-tagline reveal delay-2">Fosferon Nigeria Limited</p>
+    <p class="hero-desc reveal delay-3">
+      Illuminating opportunities through trade, minerals, and general merchandise. 
+      We bring the light of commerce to every endeavor — from import and export to solid mineral exploration across Nigeria and beyond.
+    </p>
+    <div class="hero-actions reveal delay-4">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#contact" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal scale-in">
+      <div class="about-torch-wrap">
+        <div class="about-torch-glow"></div>
+        <svg class="about-torch-svg" viewBox="0 0 220 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="afg" cx="50%" cy="25%" r="50%">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#C8972A"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <linearGradient id="abody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E3370"/>
+              <stop offset="100%" stop-color="#0D1B3E"/>
+            </linearGradient>
+          </defs>
+          <!-- flame glow -->
+          <ellipse cx="110" cy="60" rx="55" ry="60" fill="url(#afg)" opacity="0.85"/>
+          <!-- rays -->
+          <line x1="110" y1="5" x2="110" y2="0" stroke="#F0C256" stroke-width="4" stroke-linecap="round"/>
+          <line x1="150" y1="15" x2="162" y2="6" stroke="#F0C256" stroke-width="3" stroke-linecap="round"/>
+          <line x1="70" y1="15" x2="58" y2="6" stroke="#F0C256" stroke-width="3" stroke-linecap="round"/>
+          <line x1="178" y1="42" x2="192" y2="34" stroke="#C8972A" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="42" y1="42" x2="28" y2="34" stroke="#C8972A" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="190" y1="75" x2="206" y2="70" stroke="#C8972A" stroke-width="2" stroke-linecap="round"/>
+          <line x1="30" y1="75" x2="14" y2="70" stroke="#C8972A" stroke-width="2" stroke-linecap="round"/>
+          <!-- torch body -->
+          <path d="M80 118 L140 118 L126 300 L94 300 Z" fill="url(#abody)" stroke="#162450" stroke-width="1"/>
+          <!-- F letterform -->
+          <path d="M92 148 L128 148 M92 148 L92 188 M92 168 L122 168" stroke="#C8972A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- cup at top -->
+          <path d="M76 118 Q110 108 144 118" stroke="#C8972A" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+        <div class="section-label" style="justify-content:flex-start;">
+          <span style="width:30px;height:1px;background:var(--gold);display:inline-block;"></span>
+          About Us
+        </div>
+        <h2 class="section-title reveal">Bringing <span class="gold">Light</span> to Every Venture</h2>
+      </div>
+      <p class="reveal delay-1">
+        <strong>Fosferon</strong> — derived from the Greek word for phosphorus, meaning <strong>"Light Bringer"</strong> — is a registered Nigerian limited liability company headquartered in Port Harcourt, Rivers State.
+      </p>
+      <p class="reveal delay-2">
+        We operate at the intersection of trade and natural resources, delivering excellence in <strong>import & export</strong>, <strong>general merchandise</strong>, <strong>solid mineral exploration</strong>, and the <strong>processing and marketing of mineral ores</strong>.
+      </p>
+      <p class="reveal delay-3">
+        Guided by visionary leadership and a commitment to quality, Fosferon Nigeria Limited illuminates pathways to prosperity for our clients, partners, and the communities we serve.
+      </p>
+      <div class="stat-row">
+        <div class="stat reveal delay-1">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Core Business Sectors</div>
+        </div>
+        <div class="stat reveal delay-2">
+          <div class="stat-num">PHC</div>
+          <div class="stat-label">Headquarters</div>
+        </div>
+        <div class="stat reveal delay-3">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Growth Potential</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our <span class="gold">Services</span></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal delay-1">
+        <div class="service-num">01</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        <h3>Import & Export of General Goods</h3>
+        <p>Facilitating seamless cross-border trade, connecting Nigerian markets with global supply chains for all categories of goods and commodities.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-num">02</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <h3>General Merchandise & Supply</h3>
+        <p>Distribution and sale of a wide range of products, meeting the diverse needs of commercial and retail customers across Nigeria.</p>
+      </div>
+      <div class="service-card reveal delay-3">
+        <div class="service-num">03</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <h3>Solid Mineral Exploration</h3>
+        <p>End-to-end solid mineral services — exploration, mining, processing, and marketing of Nigeria's rich mineral resources to global markets.</p>
+      </div>
+      <div class="service-card reveal delay-1">
+        <div class="service-num">04</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <h3>Ore Processing & Export</h3>
+        <p>Natural ore processing including non-metallic, metallic, and rare earth ores, with technology imports and the export of refined process outputs.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-num">05</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <h3>Minerals Trading & Marketing</h3>
+        <p>Buying and selling of minerals with a focus on maximising value for stakeholders through strategic market positioning and trading expertise.</p>
+      </div>
+      <div class="service-card reveal delay-3">
+        <div class="service-num">06</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/>
+        </svg>
+        <h3>Equipment & Technology Imports</h3>
+        <p>Sourcing and importing specialised mining equipment, processing technology and inputs to support Nigeria's growing solid minerals industry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div id="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- DIRECTORS -->
+<section id="directors">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-label">Leadership</div>
+      <h2 class="section-title">Our <span class="gold">Directors</span></h2>
+    </div>
+    <div class="directors-grid">
+      <div class="director-card reveal from-left">
+        <div class="director-avatar">AM</div>
+        <div class="director-name">Dr (Mrs) Ani Maureen Nnenna</div>
+        <div class="director-title">Director</div>
+      </div>
+      <div class="director-card reveal from-right">
+        <div class="director-avatar">ES</div>
+        <div class="director-name">Ms. Ebunlomo Adenike Sonola</div>
+        <div class="director-title">Director</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">The <span class="gold">Fosferon</span> Advantage</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal delay-1">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div>
+          <h4>Registered & Compliant</h4>
+          <p>Fully registered Nigerian limited liability company operating within all regulatory frameworks.</p>
+        </div>
+      </div>
+      <div class="why-item reveal delay-2">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <div>
+          <h4>Global Reach</h4>
+          <p>Extensive import-export networks connecting Nigerian markets with international partners worldwide.</p>
+        </div>
+      </div>
+      <div class="why-item reveal delay-1">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <div>
+          <h4>Expert Leadership</h4>
+          <p>Led by seasoned directors with deep expertise in trade, business development, and natural resources.</p>
+        </div>
+      </div>
+      <div class="why-item reveal delay-2">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+        </svg>
+        <div>
+          <h4>Growth-Oriented</h4>
+          <p>Committed to sustainable growth, creating value for clients, partners, and the Nigerian economy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:900px; margin:0 auto; position:relative; z-index:1;">
+    <div class="section-header reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Contact <span class="gold">Fosferon</span></h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal from-left">
+        <h3>Let's Work Together</h3>
+        <p>Whether you're interested in trade partnerships, mineral exploration, or general merchandise supply, we'd love to hear from you. Reach out and let us bring light to your business needs.</p>
+
+        <div class="contact-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Address</div>
+            <div class="contact-detail-value">No 4 Bank Anthony Avenue,<br/>Off Ordinance Road, Port Harcourt</div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/>
+          </svg>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-value"><a href="tel:08028099902">08028099902</a></div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value"><a href="mailto:fosferonlimited@gmail.com">fosferonlimited@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal from-right">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="How can we help?"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your business needs…"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%; text-align:center; display:block;" onclick="handleSend(this)">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">FOSFERON <span>NIGERIA LIMITED</span></div>
+  <div class="footer-copy">© 2024 Fosferon Nigeria Limited. All rights reserved.</div>
+</footer>
+
+<script>
+  // ── CURSOR GLOW ──
+  const glow = document.getElementById('cursor-glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top  = e.clientY + 'px';
+  });
+
+  // ── PARTICLES ──
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left   = Math.random() * 100 + '%';
+    p.style.width  = (Math.random() * 2 + 1) + 'px';
+    p.style.height = p.style.width;
+    p.style.animationDuration  = (Math.random() * 14 + 8) + 's';
+    p.style.animationDelay     = (Math.random() * 12) + 's';
+    p.style.opacity = Math.random() * 0.6 + 0.2;
+    container.appendChild(p);
+  }
+
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer  = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // fire hero reveals immediately
+  document.querySelectorAll('#hero .reveal').forEach(el => {
+    setTimeout(() => el.classList.add('visible'),
+      (parseInt(el.className.match(/delay-(\d)/)?.[1] || 0)) * 120 + 200);
+  });
+
+  // ── NAVBAR SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── MARQUEE ──
+  const minerals = [
+    'Iron Ore','Gold','Limestone','Zinc','Lead','Coal','Barite',
+    'Gypsum','Feldspar','Talc','Columbite','Cassiterite','Granite',
+    'Marble','Kaolin','Dolomite','Quartz','Rock Salt','Bitumen','Tantalite'
+  ];
+  const track = document.getElementById('marquee');
+  const doubled = [...minerals, ...minerals];
+  doubled.forEach(m => {
+    const span = document.createElement('span');
+    span.className = 'marquee-item';
+    span.innerHTML = `<span class="marquee-dot"></span>${m}`;
+    track.appendChild(span);
+  });
+
+  // ── CONTACT BUTTON ──
+  function handleSend(btn) {
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  }
+</script>
+</body>
+  </html>
+  
